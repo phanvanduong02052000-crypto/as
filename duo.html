@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góc Tỏa Sáng - Bứt phá kỹ năng nói</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #f59e0b, #ef4444);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chat-container {
+            height: 400px;
+            overflow-y: auto;
+        }
+
+        .nav-link.active {
+            color: #ef4444;
+            border-bottom: 2px solid #ef4444;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-40 glass-morphism shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-orange-500 p-2 rounded-lg">
+                    <i class="fas fa-microphone-alt text-white text-xl"></i>
+                </div>
+                <span class="text-2xl font-bold gradient-text tracking-tight">Góc Tỏa Sáng</span>
+            </div>
+            <nav class="hidden md:flex space-x-8 font-medium">
+                <a href="#" onclick="showSection('home')" class="nav-link text-gray-600 hover:text-orange-500 transition">Trang chủ</a>
+                <a href="#" onclick="showSection('ai-hub')" class="nav-link text-gray-600 hover:text-orange-500 transition">Luyện nói AI</a>
+                <a href="#" onclick="showSection('virtual-stage')" class="nav-link text-gray-600 hover:text-orange-500 transition">Sân khấu ảo</a>
+                <a href="#" onclick="showSection('topics')" class="nav-link text-gray-600 hover:text-orange-500 transition">Chủ đề</a>
+                <a href="#" onclick="showSection('rewards')" class="nav-link text-gray-600 hover:text-orange-500 transition">Điểm danh</a>
+            </nav>
+            <button onclick="toggleModal('login-modal')" class="bg-orange-500 text-white px-6 py-2 rounded-full font-semibold hover:bg-orange-600 transition shadow-lg">
+                Đăng nhập
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="pt-24 pb-12">
+        
+        <!-- SECTION 1: HOME -->
+        <section id="section-home" class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between py-12">
+                <div class="md:w-1/2 space-y-6">
+                    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight">
+                        Nền tảng giúp bạn <span class="text-orange-500 text-6xl">bứt phá</span> kỹ năng nói và tư duy sắc bén cùng AI.
+                    </h1>
+                    <p class="text-xl text-gray-600 italic">
+                        "Không cần hoàn hảo ngay từ đầu, chỉ cần bạn dám bắt đầu. Ở đây, mọi nỗ lực của bạn đều được trân trọng."
+                    </p>
+                    <div class="flex space-x-4">
+                        <button onclick="showSection('ai-hub')" class="bg-orange-500 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-600 transition shadow-xl">
+                            Bắt đầu tỏa sáng ngay
+                        </button>
+                        <button class="border-2 border-orange-500 text-orange-500 px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-50 transition">
+                            Tìm hiểu thêm
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 mt-12 md:mt-0 flex justify-center">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-orange-100 rounded-full blur-3xl opacity-70"></div>
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=800&auto=format&fit=crop" alt="Students learning" class="relative rounded-2xl shadow-2xl w-full max-w-md">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Intro blocks -->
+            <div class="grid md:grid-cols-3 gap-8 py-12">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <i class="fas fa-shield-alt text-3xl text-orange-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Đập tan rào cản</h3>
+                    <p class="text-gray-600">Xóa bỏ nỗi sợ hãi khi đứng trước đám đông thông qua việc luyện tập riêng tư với AI.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <i class="fas fa-users text-3xl text-orange-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Kết nối cộng đồng</h3>
+                    <p class="text-gray-600">Học hỏi từ những người bạn cùng đam mê trong môi trường an toàn và tích cực.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <i class="fas fa-lightbulb text-3xl text-orange-500 mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Tư duy sắc bén</h3>
+                    <p class="text-gray-600">Phát triển khả năng phản biện và lập luận logic thông qua các chủ đề đa dạng.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: AI SPEAKING HUB -->
+        <section id="section-ai-hub" class="hidden container mx-auto px-6 max-w-4xl">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+                <div class="bg-orange-500 p-6 flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-robot text-orange-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-white font-bold text-xl">AI Speaking Partner</h2>
+                            <span class="text-orange-100 text-sm">Đang hoạt động • Sẵn sàng lắng nghe</span>
+                        </div>
+                    </div>
+                    <button class="text-white hover:rotate-90 transition"><i class="fas fa-cog"></i></button>
+                </div>
+
+                <div id="chat-box" class="chat-container p-6 space-y-4 bg-gray-50">
+                    <div class="flex items-start space-x-3">
+                        <div class="bg-orange-100 p-2 rounded-lg"><i class="fas fa-robot text-orange-600"></i></div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm max-w-[80%] border border-gray-100">
+                            Chào bạn! Tôi có thể giúp gì cho bạn hôm nay? Bạn muốn luyện nói tiếng Anh hay tập tranh biện về một chủ đề nào đó?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 bg-white border-t border-gray-100">
+                    <div class="flex items-center space-x-4 bg-gray-100 rounded-2xl p-2">
+                        <button id="mic-btn" onclick="simulateSpeech()" class="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-white hover:bg-orange-600 transition shadow-md">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <input type="text" placeholder="Nhấn mic để nói hoặc nhập nội dung..." class="flex-1 bg-transparent border-none focus:ring-0 px-2 py-3 outline-none">
+                        <button class="text-gray-400 hover:text-orange-500 p-2"><i class="fas fa-paper-plane text-xl"></i></button>
+                    </div>
+                    <div class="mt-4 flex justify-between items-center text-xs text-gray-400 px-2">
+                        <span>Nhấn để nói (Speech-to-Text)</span>
+                        <span>"Luôn nhận được câu trả lời chi tiết, rõ ràng và hữu ích."</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Instructions -->
+            <div class="mt-8 bg-blue-50 p-6 rounded-2xl border border-blue-100 flex items-start space-x-4">
+                <i class="fas fa-info-circle text-blue-500 mt-1"></i>
+                <div>
+                    <h4 class="font-bold text-blue-800">Mẹo luyện tập:</h4>
+                    <p class="text-blue-700 text-sm">Bạn có thể hỏi AI về bất cứ điều gì, từ luyện tiếng Anh đến tập tranh biện. Đừng ngại sai, AI sẽ giúp bạn soát lỗi phát âm và cấu trúc câu ngay lập tức!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: VIRTUAL STAGE -->
+        <section id="section-virtual-stage" class="hidden container mx-auto px-6">
+            <div class="max-w-4xl mx-auto mb-12">
+                <div class="bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                    <h2 class="text-2xl font-bold mb-6">Đăng tải tác phẩm</h2>
+                    <div class="flex flex-col space-y-4">
+                        <textarea id="caption-input" placeholder="Hãy thỏa sức thể hiện bản thân tại sân khấu ảo này..." class="w-full p-4 bg-gray-50 rounded-2xl border border-gray-200 focus:border-orange-500 outline-none h-32"></textarea>
+                        <div class="flex justify-between items-center">
+                            <button class="flex items-center space-x-2 text-gray-600 hover:text-orange-500 transition font-medium">
+                                <i class="fas fa-video"></i>
+                                <span>Tải lên video/audio</span>
+                            </button>
+                            <button onclick="postToStage()" class="bg-orange-500 text-white px-10 py-3 rounded-xl font-bold hover:bg-orange-600 transition shadow-lg">
+                                Đăng bài
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Mockup Post 1 -->
+                <div class="bg-white rounded-3xl shadow-md overflow-hidden card-hover">
+                    <div class="relative h-64 bg-gray-200">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-play-circle text-6xl text-white/80"></i>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1475721027785-f74dea327912?w=500" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs">M</div>
+                            <span class="font-bold">Minh Anh</span>
+                        </div>
+                        <p class="text-gray-600 line-clamp-2 text-sm mb-4">Hôm nay mình tập thuyết trình về bảo vệ môi trường. Các bạn góp ý giúp mình nhé!</p>
+                        <div class="flex items-center justify-between border-t pt-4">
+                            <button class="text-gray-400 hover:text-red-500 flex items-center space-x-1">
+                                <i class="far fa-heart"></i>
+                                <span>12</span>
+                            </button>
+                            <button class="text-gray-400 hover:text-blue-500 flex items-center space-x-1">
+                                <i class="far fa-comment"></i>
+                                <span>4</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Repeat posts as needed... -->
+            </div>
+        </section>
+
+        <!-- SECTION 4: TOPICS -->
+        <section id="section-topics" class="hidden container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-8 text-center">Thư viện Tài nguyên & Chủ đề</h2>
+            
+            <div class="mb-12">
+                <h3 class="text-xl font-bold mb-6 flex items-center space-x-2">
+                    <i class="fas fa-database text-orange-500"></i>
+                    <span>Kho câu hỏi tư duy (Topic Bank)</span>
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-orange-500 hover:shadow-md transition cursor-pointer">
+                        <span class="text-xs font-bold text-orange-500 uppercase tracking-widest">Giáo dục</span>
+                        <h4 class="text-lg font-bold mt-2">Điểm số có thực sự phản ánh đúng năng lực?</h4>
+                        <p class="text-sm text-gray-500 mt-2">Gợi ý: Xét về kiến thức, kỹ năng mềm và tâm lý...</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-blue-500 hover:shadow-md transition cursor-pointer">
+                        <span class="text-xs font-bold text-blue-500 uppercase tracking-widest">Công nghệ</span>
+                        <h4 class="text-lg font-bold mt-2">AI giúp con người tiến bộ hay làm chúng ta phụ thuộc?</h4>
+                        <p class="text-sm text-gray-500 mt-2">Gợi ý: Năng suất lao động, sự lười biếng, sáng tạo...</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-green-500 hover:shadow-md transition cursor-pointer">
+                        <span class="text-xs font-bold text-green-500 uppercase tracking-widest">Kỹ năng</span>
+                        <h4 class="text-lg font-bold mt-2">Thành công đến từ nỗ lực hay sự may mắn?</h4>
+                        <p class="text-sm text-gray-500 mt-2">Gợi ý: Kiên trì, thời điểm, mạng lưới quan hệ...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold mb-6 flex items-center space-x-2">
+                        <i class="fas fa-video text-red-500"></i>
+                        <span>Thư viện Video (Watch & Learn)</span>
+                    </h3>
+                    <div class="bg-white p-4 rounded-3xl shadow-sm border">
+                        <div class="aspect-video bg-gray-900 rounded-2xl flex items-center justify-center overflow-hidden">
+                             <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=500" class="w-full h-full object-cover opacity-60">
+                             <i class="fab fa-youtube text-5xl text-red-600 absolute"></i>
+                        </div>
+                        <h4 class="mt-4 font-bold">Kỹ thuật giao tiếp bằng mắt (Eye Contact) hiệu quả</h4>
+                        <p class="text-sm text-gray-500">Học cách kết nối với khán giả chỉ qua ánh nhìn.</p>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-6 flex items-center space-x-2">
+                        <i class="fas fa-map-signs text-purple-500"></i>
+                        <span>Lộ trình thực hành</span>
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="bg-white p-4 rounded-xl shadow-sm flex items-center space-x-4 border border-gray-100">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">1</div>
+                            <span class="font-medium">Tổ chức thuyết trình tại lớp</span>
+                        </li>
+                        <li class="bg-white p-4 rounded-xl shadow-sm flex items-center space-x-4 border border-gray-100">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">2</div>
+                            <span class="font-medium">Tham gia thi tranh biện cấp câu lạc bộ</span>
+                        </li>
+                        <li class="bg-white p-4 rounded-xl shadow-sm flex items-center space-x-4 border border-gray-100">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">3</div>
+                            <span class="font-medium">"Dạy lại cho người khác" (Phương pháp Feynman)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: REWARDS -->
+        <section id="section-rewards" class="hidden container mx-auto px-6 max-w-5xl">
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Attendance Calendar -->
+                <div class="md:col-span-2 bg-white p-8 rounded-3xl shadow-lg border border-gray-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">Lịch điểm danh chăm chỉ</h3>
+                        <div class="flex items-center space-x-2 text-orange-500 font-bold">
+                            <i class="fas fa-star"></i>
+                            <span>15 Ngôi sao</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-7 gap-3" id="attendance-grid">
+                        <!-- JS will populate this -->
+                    </div>
+                </div>
+
+                <!-- Status & Stats -->
+                <div class="space-y-6">
+                    <div id="status-card" class="bg-gradient-to-br from-orange-400 to-red-500 p-8 rounded-3xl text-white shadow-xl">
+                        <div id="status-message">
+                            <h3 class="text-xl font-bold mb-2">Chào bạn!</h3>
+                            <p class="text-orange-50">Sự chăm chỉ của bạn đang tạo nên khác biệt. Hôm nay mình tập luyện chút chứ?</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-3xl shadow-md border border-gray-100">
+                        <h4 class="font-bold mb-4">Bảng thành tích</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-500">Bài đã đăng</span>
+                                <span class="font-bold">12 bài</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-500">Giờ luyện nói AI</span>
+                                <span class="font-bold">8.5 giờ</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-500">Chuỗi ngày (Streak)</span>
+                                <span class="font-bold text-orange-500"><i class="fas fa-fire mr-1"></i> 5 ngày</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal-overlay">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Bạn là ai?</h3>
+                <button onclick="toggleModal('login-modal')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="space-y-4">
+                <button class="w-full p-4 border-2 border-gray-100 rounded-2xl flex items-center justify-between hover:border-orange-500 hover:bg-orange-50 transition group">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600"><i class="fas fa-user-graduate"></i></div>
+                        <span class="font-bold text-lg">Học sinh</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-300 group-hover:text-orange-500"></i>
+                </button>
+                <button class="w-full p-4 border-2 border-gray-100 rounded-2xl flex items-center justify-between hover:border-orange-500 hover:bg-orange-50 transition group">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <span class="font-bold text-lg">Giáo viên</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-300 group-hover:text-orange-500"></i>
+                </button>
+                <button class="w-full p-4 border-2 border-gray-100 rounded-2xl flex items-center justify-between hover:border-orange-500 hover:bg-orange-50 transition group">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-600"><i class="fas fa-user-secret"></i></div>
+                        <span class="font-bold text-lg">Khách</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-300 group-hover:text-orange-500"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Feedback Modal -->
+    <div id="feedback-modal" class="modal-overlay">
+        <div class="bg-white p-10 rounded-3xl shadow-2xl max-w-sm w-full text-center">
+            <div class="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-check text-4xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Tuyệt vời!</h3>
+            <p class="text-gray-600 mb-8">Bạn đã làm rất tốt rồi! Mỗi lần bạn lên tiếng là một lần bạn tiến bộ hơn – cứ tự tin tiếp tục nhé!</p>
+            <button onclick="toggleModal('feedback-modal')" class="bg-green-500 text-white w-full py-3 rounded-xl font-bold shadow-lg">Tiếp tục tỏa sáng</button>
+        </div>
+    </div>
+
+    <script>
+        // Section Navigation
+        function showSection(sectionId) {
+            const sections = ['home', 'ai-hub', 'virtual-stage', 'topics', 'rewards'];
+            sections.forEach(s => {
+                const el = document.getElementById('section-' + s);
+                if (el) el.classList.add('hidden');
+            });
+            document.getElementById('section-' + sectionId).classList.remove('hidden');
+            
+            // Update nav state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.textContent.toLowerCase().includes(sectionId === 'ai-hub' ? 'luyện nói' : sectionId)) {
+                    link.classList.add('active');
+                }
+            });
+            window.scrollTo(0,0);
+        }
+
+        // Modals toggle
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        // AI Chat Simulation
+        function simulateSpeech() {
+            const chatBox = document.getElementById('chat-box');
+            const micBtn = document.getElementById('mic-btn');
+            
+            // Visual feedback for recording
+            micBtn.classList.add('animate-pulse');
+            
+            setTimeout(() => {
+                micBtn.classList.remove('animate-pulse');
+                
+                // Add user text
+                const userMsg = document.createElement('div');
+                userMsg.className = "flex items-start justify-end space-x-3";
+                userMsg.innerHTML = `
+                    <div class="bg-orange-500 text-white p-4 rounded-2xl shadow-sm max-w-[80%]">
+                        Chào AI, mình muốn luyện tập tư duy về chủ đề: "Học tập không chỉ diễn ra ở trường lớp".
+                    </div>
+                    <div class="bg-gray-200 p-2 rounded-lg"><i class="fas fa-user text-gray-600"></i></div>
+                `;
+                chatBox.appendChild(userMsg);
+                chatBox.scrollTop = chatBox.scrollHeight;
+
+                // Simulate AI Thinking
+                setTimeout(() => {
+                    const aiMsg = document.createElement('div');
+                    aiMsg.className = "flex items-start space-x-3";
+                    aiMsg.innerHTML = `
+                        <div class="bg-orange-100 p-2 rounded-lg"><i class="fas fa-robot text-orange-600"></i></div>
+                        <div class="bg-white p-4 rounded-2xl shadow-sm max-w-[80%] border border-gray-100">
+                            <p class="font-bold mb-2">Phản hồi từ AI:</p>
+                            <p>Chủ đề tuyệt vời! Đây là một quan điểm rất hiện đại. Bạn có thể bắt đầu bằng cách nêu ra các hình thức học tập khác ngoài nhà trường như: Tự học qua mạng, học từ trải nghiệm thực tế, hay học từ sai lầm của bản thân.</p>
+                            <div class="mt-3 flex space-x-2">
+                                <button class="text-xs text-orange-500 border border-orange-500 px-2 py-1 rounded hover:bg-orange-50"><i class="fas fa-volume-up"></i> Nghe đọc</button>
+                                <button class="text-xs text-blue-500 border border-blue-500 px-2 py-1 rounded hover:bg-blue-50"><i class="fas fa-spell-check"></i> Sửa lỗi</button>
+                            </div>
+                        </div>
+                    `;
+                    chatBox.appendChild(aiMsg);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }, 1000);
+
+            }, 2000);
+        }
+
+        // Post to Stage
+        function postToStage() {
+            const input = document.getElementById('caption-input');
+            if (input.value.trim() === "") return;
+            
+            toggleModal('feedback-modal');
+            input.value = "";
+        }
+
+        // Attendance Grid Generation
+        function initAttendance() {
+            const grid = document.getElementById('attendance-grid');
+            const streakMessages = [
+                "Sự chăm chỉ của bạn đang tạo nên khác biệt!",
+                "Giọng nói của bạn giờ đây đã vững vàng hơn nhiều!",
+                "Bạn đang đi đúng hướng đấy, tiếp tục phát huy nhé!"
+            ];
+            const missedMessage = "Mình hơi thất vọng vì bạn chưa tận dụng hết tiềm năng của mình trong lần này... Quay lại luyện tập nhé!";
+
+            for (let i = 1; i <= 30; i++) {
+                const day = document.createElement('div');
+                day.className = "h-12 border rounded-xl flex items-center justify-center font-bold transition cursor-pointer";
+                
+                if (i <= 5) {
+                    day.className += " bg-orange-500 text-white border-orange-500 shadow-sm";
+                    day.innerHTML = '<i class="fas fa-star text-xs"></i>';
+                } else if (i === 6) {
+                    day.className += " border-gray-200 text-gray-300 hover:border-orange-500 hover:text-orange-500";
+                    day.textContent = i;
+                } else {
+                    day.className += " border-gray-100 text-gray-200 opacity-50";
+                    day.textContent = i;
+                }
+                grid.appendChild(day);
+            }
+
+            // Randomize status message
+            const msgEl = document.getElementById('status-message');
+            // Mock logic: 80% chance of success message, 20% reminder
+            if (Math.random() > 0.2) {
+                const randomMsg = streakMessages[Math.floor(Math.random() * streakMessages.length)];
+                msgEl.innerHTML = `<h3 class="text-xl font-bold mb-2">Thật tuyệt vời!</h3><p class="text-orange-50">${randomMsg}</p>`;
+            } else {
+                msgEl.parentElement.className = "bg-gray-400 p-8 rounded-3xl text-white shadow-xl";
+                msgEl.innerHTML = `<h3 class="text-xl font-bold mb-2">Nhớ bạn quá...</h3><p class="text-gray-100">${missedMessage}</p>`;
+            }
+        }
+
+        window.onload = function() {
+            initAttendance();
+        }
+    </script>
+</body>
+</html>
